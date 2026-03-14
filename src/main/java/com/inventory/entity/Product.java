@@ -1,3 +1,4 @@
+
 package com.inventory.entity;
 
 import jakarta.persistence.*;
@@ -7,7 +8,7 @@ import jakarta.persistence.*;
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // ID strategy
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     private String name;
@@ -41,4 +42,15 @@ public class Product {
     public int getQuantity(){ return quantity; }
 
     public void setQuantity(int quantity){ this.quantity=quantity; }
+
+    // ADD THIS METHOD
+    @Override
+    public String toString() {
+        return "Product [id=" + id +
+                ", name=" + name +
+                ", description=" + description +
+                ", price=" + price +
+                ", quantity=" + quantity + "]";
+    }
 }
+
